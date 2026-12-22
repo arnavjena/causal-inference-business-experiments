@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the campaign work? · Arnav Jena</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142f32;--teal:#00695b;--amber:#ae4e2e;--muted:#496361;--line:#d5ded8;margin:0;color:var(--ink);background:#f6f6f0;font:16px/1.5 system-ui, sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1120px;margin:auto;padding:0 32px}
+header,footer,.spread,.brand,nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding-block:23px;border-bottom:1px solid var(--line)}.brand{font-weight:750;gap:10px}
+a{color:var(--teal);text-underline-offset:4px}nav{font-size:14px;gap:24px}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:500;letter-spacing:-.045em}h1{font-size:clamp(42px,5.8vw,74px);margin:10px 0 14px}h2{font-size:clamp(32px,4.2vw,46px);margin:8px 0 16px}h3{font-size:18px;letter-spacing:-.02em}
+p{color:var(--muted);max-width:77ch}p+p{margin-top:10px}.label{font-weight:720;letter-spacing:.13em;color:var(--teal);font-size:12px;text-transform:uppercase}
+section{padding:44px 0;border-bottom:1px solid var(--line)}.deck{font-size:18px}.hero{display:grid;grid-template-columns:39% 1fr;margin:28px 0 17px;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:white}
+.hero>div{padding:30px 34px}.dark{color:white;background:#123f40}.dark .label,.dark p{color:#d2e8dd}.big{font-size:72px;letter-spacing:-.055em;font-weight:650;line-height:1.2}.big,.dark strong{color:#bcf6c7}.small{font-size:14px}.bars{display:grid;align-content:center;gap:8px}.track{border-radius:4px;background:#edf2ee;height:15px;margin-bottom:9px}.fill{display:block;height:100%;border-radius:4px;background:#89a8a6}.tip{border-left:3px solid #ca694b;padding:3px 0 3px 16px;color:#604237;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin:24px 0 16px}
+.box{border:1px solid var(--line);border-radius:16px;padding:24px;background:white;min-width:0}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}input,select,button{font:inherit;accent-color:var(--teal);color:inherit;background:#f6f8f4;border:1px solid #bccbc3;padding:8px;border-radius:7px}select,input{display:block;width:100%;margin-top:6px}input[type=range]{padding:0}button,select{cursor:pointer}button{background:var(--teal);color:white;font-size:14px;padding:10px 16px}button:hover{background:#114043}
+strong{color:var(--teal)}.plot{display:block;width:100%;margin:10px 0}.row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}.row span:not(:first-child){text-align:right}.row:first-child{border:0;color:var(--muted);font-size:13px}
+#decision{margin-top:12px}.mini{font-size:30px;letter-spacing:-.04em;line-height:1.3}.twin{grid-template-columns:1fr 1fr}.twin .box>*+*{margin-top:12px}
+footer{padding-block:30px;font-size:14px}summary{cursor:pointer;font-weight:620;color:var(--teal)}details p{font-size:15px;padding-top:8px}
+@media(max-width:740px){header,main,footer{padding-inline:18px}.hero,.grid{grid-template-columns:1fr}section{padding:30px 0}.hero>div,.box{padding:19px}.big{font-size:60px}.row{font-size:13px}.deck{font-size:16px}nav{gap:14px;font-size:13px}.hero{margin-top:20px}.label{font-size:11px}.small{font-size:13px}.twin{gap:14px}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#123f40"/><path d="M9 23V15 M16 23V9 M23 23V12" stroke="#bcf6c7" stroke-width="4"/></svg>Experiment review</div>
+<nav><a href="#results">Results</a><a href="#audience">Targeting</a><a href="#design">Next test</a><a href="https://huggingface.co/datasets/criteo/criteo-uplift">Dataset ↗</a></nav></header>
+<main>
+<section id="results"><div class="label">01 &nbsp; / &nbsp; Criteo uplift study &nbsp; · &nbsp; 13,979,592 users</div>
+<h1>Did the campaign work?</h1>
+<p class="deck">More people converted in the group eligible for ads. The harder question is whether that difference was worth the cost.</p>
+<div class="hero"><div class="dark"><div class="label">Estimated extra conversions</div><div class="big" id="lift"></div>per 100,000 people assigned<br><br><p class="small" id="range"></p></div>
+<div class="bars"><h3>Share of people who converted</h3><br>
+<div class="spread"><span>Eligible for ads</span><b id="r1"></b></div><div class="track"><span class="fill" id="b1" style="background:var(--teal)"></span></div>
+<div class="spread"><span>Control group</span><b id="r0"></b></div><div class="track"><span class="fill" id="b0"></span></div>
+<p class="small" id="absolute"></p></div></div>
+<p class="tip" id="trap"></p>
+<details style="margin-top:15px"><summary>How reliable is this comparison?</summary><p id="reliability"></p><p>Criteo pooled several trials and sampled users unevenly for privacy. The estimates describe this release. The original campaign impact and profit cannot be recovered.</p></details>
+</section>
+<section id="audience">
+<div class="label">02 &nbsp; / &nbsp; Audience and cost</div><h2>Who should get the next ad?</h2>
+<p>Compare people most likely to change their behaviour (uplift) with people most likely to convert if targeted (response). Both models were tested on the same unseen users.</p>
+<div class="grid">
+<div class="box">
+<label for="reach" class="spread">Share targeted <strong id="pct"></strong></label>
+<input type="range" min="10" max="100" value="20" step="10" id="reach"><br>
+<label>Margin per extra conversion ($)<input type="number" id="margin" min="0" max="10000" step="1" value="40"></label>
+<label>Cost per 1,000 assigned ($)<input type="number" id="cost" min="0" max="10000" step="1" value="50"></label>
+<p class="small">Illustrative prices for an audience of 100,000. Cost applies to each person targeted, even if they never see an ad.</p>
+</div>
+<div class="box">
+<h3>Extra conversions per 100,000 eligible people</h3>
+<svg id="plot" role="img" aria-label="Estimated extra conversions with 95 percent intervals" class="plot"></svg>
+<div id="values"></div>
+<p aria-live="polite" class="small" id="decision"></p></div></div>
+<div class="spread"><p class="small" id="paired"></p><button id="download">Save comparison CSV</button></div>
+<details style="margin-top:15px"><summary>Where do the estimates come from?</summary><p id="adjusted"></p><p>Dots show estimates and lines show approximate 95% intervals. The comparison accounts for overlap between audiences. Different budget levels are exploratory. A fresh randomized test should come before rollout.</p></details>
+</section>
+<section id="design"><div class="label">03 &nbsp; / &nbsp; Experiment design</div><h2>What would convince us?</h2>
+<div class="grid twin"><div class="box"><h3>Plan a new A/B test</h3>
+<p class="small">Assume 200 conversions per 100,000 in control. Set the smallest improvement worth detecting with 80% power at a two-sided 5% level.</p>
+<label>Extra conversions per 100,000<select id="mde"><option>25</option><option selected>50</option><option>75</option><option>100</option></select></label>
+<label>Share assigned to ads<select id="split"><option value="0.5">50%</option><option value="0.85">85%</option></select></label>
+<strong id="size" class="mini" style="display:block"></strong><p id="arms" class="small"></p></div>
+<div class="box"><h3>When random assignment is impossible</h3>
+<p class="small">A separate simulation follows 80 shops for 12 weeks. A promotion adds exactly five sales per shop per week. We subtract the change at comparison shops from the change at participating shops.</p>
+<label>Sales trend before launch<select id="trend"><option value="0">Both groups grew at the same pace</option><option value="1">Participating shops grew faster</option></select></label>
+<div class="small">Estimated effect after subtracting the shared change</div>
+<strong id="did" class="mini" style="display:block"></strong><p id="warning" class="small"></p></div></div>
+</section>
+</main>
+<footer><span>Arnav Jena &nbsp; · &nbsp; Benchmark analysis</span><a href="https://github.com/arnavjena/causal-inference-business-experiments">Code and methods ↗</a>
+<a href="https://huggingface.co/datasets/criteo/criteo-uplift">Criteo AI Lab · CC BY-NC-SA 4.0 ↗</a></footer>
+<script>
+const data=__EVIDENCE__;
+const $=id=>document.getElementById(id);
+const fmt=x=>Math.round(x).toLocaleString('en-US'), money=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const write=(id,s)=>$(id).textContent=s;
+const c=data.conversion, scale=1e5;
+write('lift','+'+fmt(scale*c.difference));
+write('range','95% confidence interval of '+fmt(c.low*scale)+' to '+fmt(c.high*scale)+' extra conversions');
+for(let i of [0,1]){
+ const p=c['rate'+i];
+ write('r'+i,(p*100).toFixed(3)+'%');
+ $('b'+i).style.width=(p/.004*100)+'%';
+}
+write('absolute','A difference of '+(c.difference*100).toFixed(3)+' percentage points, or '+(c.relative*100).toFixed(1)+'% relative to control.');
+write('trap','Why use assignment? Grouping by who actually saw an ad gives a '+fmt(data.exposure.difference/c.difference)+'× larger gap. People who saw ads may already have been more likely to buy.');
+write('reliability',fmt(c.events1)+' conversions among '+fmt(c.n1)+' assigned users versus '+fmt(c.events0)+' among '+fmt(c.n0)+' controls. The 95% interval assumes independent users and covers sampling uncertainty only.');
+write('adjusted','On the same '+fmt(data.holdout.n1+data.holdout.n0)+' test users, targeting everyone gives '+fmt(data.holdout.difference*scale)+' extra conversions before adjustment and '+fmt(data.targeting.find(r=>r.percent===100).gain*scale)+' after adjusting for measured features. The figures above use this adjustment. The first section uses all users.');
+let csv='';
+function render(){
+ const pct=+$('reach').value, margin=+$('margin').value, cost=+$('cost').value;
+ write('pct',pct+'%');
+ const rows=data.targeting.filter(d=>d.percent===pct);
+ const series=rows.slice(0,3), names=['Uplift','Response','Random'], colors=['#00695b','#aa4a2b','#496361'];
+ const valid=['cost','margin'].every(id=>$(id).value!=='' && $(id).checkValidity());
+ $('download').disabled=!valid;
+ const w=Math.max(260,$('plot').clientWidth), pos=x=>80+(w-98)*x/125;
+ $('plot').setAttribute('viewBox','0 0 '+w+' 135');
+ let svg='',table='<div class="row"><span>Strategy</span><span>Extra events</span><span>Net value</span></div>';
+ csv='strategy,reach_pct,margin_dollars,cost_per_thousand,extra_per_100k,lower_95,upper_95,net_value_dollars\n';
+ for(let x=0;x<=120;x+=w<450?40:20){
+  svg+='<path d="M'+pos(x)+' 4v103" stroke="#dce4e0"/><text x="'+pos(x)+'" y="125" font-size="12" fill="#496361" text-anchor="middle">'+x+'</text>';
+ }
+ const spend=pct*cost;
+ series.forEach((r,i)=>{
+   const y=19+i*34,col=colors[i],a=r.low*scale,b=r.high*scale,v=r.gain*scale,net=margin*v-spend;
+   svg+='<g fill="'+col+'"><text y="'+(y+5)+'" font-size="13" font-weight="600">'+names[i]+'</text><path d="M'+pos(a)+' '+y+'H'+pos(b)+'" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/><circle cx="'+pos(v)+'" cy="'+y+'" r="6" stroke="white" stroke-width="1.5"><title>'+v.toFixed(1)+' ('+a.toFixed(1)+' to '+b.toFixed(1)+')</title></circle></g>';
+   table+='<div class="row"><span>'+names[i]+'</span><span>'+v.toFixed(1)+'</span><span>'+(valid?money(net):'—')+'</span></div>';
+   csv+=[names[i],pct,margin,cost,v.toFixed(3),a.toFixed(3),b.toFixed(3),net.toFixed(2)].join(',')+'\n';
+ });
+ $('plot').innerHTML=svg;
+ $('values').innerHTML=table;
+ const best=series.reduce((a,b)=>a.gain>b.gain?a:b);
+ const net=best.gain*scale*margin-spend;
+ const title=pct===100?'All three strategies':names[series.indexOf(best)];
+ write('decision',!valid?'Enter whole dollar amounts from 0 to 10,000.':margin===0?'With zero margin, there is no financial gain from extra conversions.':net<=0?'At these prices, no strategy beats spending nothing.':title+' · Estimated net value after '+money(spend)+' in costs. The 95% range is '+money(best.low*scale*margin-spend)+' to '+money(best.high*scale*margin-spend)+'.');
+ const gap=rows[3];
+ write('paired',pct===100?'At 100% reach all three strategies select the same people.':'Response minus uplift at equal reach gives '+(-gap.gain*scale).toFixed(1)+' extra conversions per 100,000 (paired 95% interval '+(-gap.high*scale).toFixed(1)+' to '+(-gap.low*scale).toFixed(1)+').');
+}
+function plan(){
+ const a=data.plans.find(d=>d.share===+$('split').value && Math.round(d.extra*scale)===+$('mde').value);
+ write('size',fmt(a.assigned+a.control)+' users');
+ write('arms',fmt(a.assigned)+' assigned to ads and '+fmt(a.control)+' in control. Set the sample size before launch.');
+ const b=data.simulation[+$('trend').value];
+ write('did','+'+b.did.toFixed(1)+' sales / shop / week');
+ write('warning','Before and after alone gives +'+b.before_after.toFixed(1)+'. A fake launch before the real one shows a gap of '+b.placebo.toFixed(1)+' sales. '+(b.placebo_low>0?'The groups were already diverging. This estimate is misleading.':'This check finds no clear gap. It cannot prove the trends would stay parallel.'));
+}
+$('download').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='campaign-'+$('reach').value+'pct.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+document.querySelectorAll('input').forEach(el=>el.oninput=render);
+document.querySelectorAll('select').forEach(el=>el.onchange=plan);
+window.addEventListener('resize',render);render();plan();
+</script></body></html>

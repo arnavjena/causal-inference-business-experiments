@@ -1,0 +1,10 @@
+{
+  "treatment": {
+    "backdoor_identified": true,
+    "adjustment": []
+  },
+  "exposure": {
+    "backdoor_identified": false,
+    "adjustment": []
+  }
+}
